@@ -1,0 +1,6 @@
+id=root_bridge
+name=AI Root Bridge
+version=2.1
+versionCode=3
+author=wyu05567-hub
+description=给 AI Agent 用的 KernelSU/Magisk root 命令桥：随机令牌存 /data、并发执行、危险命令闸门、自说明协议；写入 /sdcard/Download/.rb 即可被任意 Agent 调用。
