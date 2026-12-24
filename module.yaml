@@ -18,4 +18,4 @@ compatibility:
   architectures: [arm64-v8a]
 
 release:
-  assetPattern: "ai-root-bridge-*.zip"
+  assetPattern: "root_bridge-*.zip"
