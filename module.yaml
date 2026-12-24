@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
+schemaVersion: 1
+id: root_bridge
+name: AI Root Bridge
+summary: 给 AI Agent 用的 root 命令桥：随机令牌、并发执行、危险命令闸门、自说明协议。
+description: README.md
+license: MIT
+homepage: https://github.com/wyu05567-hub/ai-root-bridge
+support: https://github.com/wyu05567-hub/ai-root-bridge/issues
+tags: [root, ai, tools, automation]
+metamodule: false
+
+authors:
+  - name: wyu05567-hub
+    url: https://github.com/wyu05567-hub
+
+compatibility:
+  architectures: [arm64-v8a]
+
+release:
+  assetPattern: "ai-root-bridge-*.zip"

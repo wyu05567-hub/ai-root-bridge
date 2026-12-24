@@ -13,24 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify module.prop
-        run: |
-          test -f module/module.prop
-          grep -q '^id=' module/module.prop
-          grep -q '^version=' module/module.prop
-          grep -q '^versionCode=' module/module.prop
-
-      - name: Package module
-        run: |
-          VER=$(grep '^version=' module/module.prop | cut -d= -f2)
-          VC=$(grep '^versionCode=' module/module.prop | cut -d= -f2)
-          cd module && zip -r "../ai-root-bridge-${VC}-${VER}.zip" . -x 'target/*' && cd ..
-          echo "VER=$VER" >> "$GITHUB_ENV"
-          echo "VC=$VC" >> "$GITHUB_ENV"
-
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
+      - name: Release module via KernelSU Modules action
+        uses: KernelSU-Modules/tools/actions/module-release@main
         with:
-          files: ai-root-bridge-*.zip
-          generate_release_notes: true
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          module-dir: module
+          manifest: module.yaml
